@@ -1,0 +1,225 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=JetBrains+Mono:wght@700&display=swap');
+
+:root {
+    --bg-color: #050505;
+    --neon-blue: #00f2ff;
+    --neon-pink: #ff00ff;
+    --neon-green: #39ff14;
+}
+
+body {
+    background-color: var(--bg-color);
+    font-family: 'Inter', sans-serif;
+    color: #ffffff;
+}
+
+/* Force Reveal.js to use our colors and background */
+.reveal, .reveal.has-bg {
+    background-color: var(--bg-color);
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+}
+
+.reveal .slides {
+    text-align: center;
+}
+
+/* Ensure slides are opaque to prevent overlap during fade transition */
+.reveal .slides section {
+    background-color: var(--bg-color);
+}
+
+/* Typography */
+.reveal h1, .reveal h2, .reveal h3 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+    color: #ffffff;
+    word-wrap: normal;
+    word-break: normal;
+}
+
+.reveal h1 { font-size: 2.5em; line-height: 1.1; }
+.reveal h2 { font-size: 1.8em; line-height: 1.2; }
+.reveal h3 { font-size: 1.3em; }
+
+.reveal p, .reveal li {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.1em;
+    line-height: 1.4;
+    color: #e0e0e0;
+}
+
+.reveal p {
+    margin-bottom: 20px;
+}
+
+.reveal ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0 auto;
+    display: inline-block;
+    text-align: left;
+}
+
+.reveal li {
+    margin-bottom: 15px;
+}
+
+.font-bold {
+    font-weight: 700;
+    color: #ffffff;
+}
+
+/* Neon Text Effects - Tighter, cleaner glow to prevent blur */
+.neon-blue, .reveal h1.neon-blue, .reveal h2.neon-blue {
+    color: #ffffff !important;
+    text-shadow: 
+        0 0 4px rgba(255, 255, 255, 0.9),
+        0 0 10px var(--neon-blue),
+        0 0 20px var(--neon-blue);
+}
+
+.neon-pink, .reveal h1.neon-pink, .reveal h2.neon-pink {
+    color: #ffffff !important;
+    text-shadow: 
+        0 0 4px rgba(255, 255, 255, 0.9),
+        0 0 10px var(--neon-pink),
+        0 0 20px var(--neon-pink);
+}
+
+.neon-green, .reveal h1.neon-green, .reveal h2.neon-green {
+    color: #ffffff !important;
+    text-shadow: 
+        0 0 4px rgba(255, 255, 255, 0.9),
+        0 0 10px var(--neon-green),
+        0 0 20px var(--neon-green);
+}
+
+/* Softer neon for smaller text */
+.reveal .neon-text-blue {
+    color: #ffffff !important;
+    text-shadow: 0 0 8px var(--neon-blue);
+}
+
+.reveal .neon-text-pink {
+    color: #ffffff !important;
+    text-shadow: 0 0 8px var(--neon-pink);
+}
+
+/* Lists customization */
+.materials-list li, .sla-list li {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 15px 30px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+}
+
+/* Dashboard Layout */
+.dashboard {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    margin-top: 30px;
+    flex-wrap: nowrap;
+    gap: 40px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.timer-card {
+    background-color: rgba(15, 15, 15, 0.95);
+    padding: 30px 10px;
+    border-radius: 20px;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-sizing: border-box;
+}
+
+.timer-card h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 1.4em;
+    text-align: center;
+    white-space: normal; /* Permite quebrar linha caso falte espaço num monitor antigo */
+}
+
+/* Neon Box Effects - Thinner borders and softer shadows */
+.neon-box-blue {
+    border: 2px solid var(--neon-blue);
+    box-shadow: 0 0 10px rgba(0, 242, 255, 0.3), inset 0 0 10px rgba(0, 242, 255, 0.1);
+}
+
+.neon-box-blue:hover {
+    box-shadow: 0 0 20px rgba(0, 242, 255, 0.6), inset 0 0 15px rgba(0, 242, 255, 0.2);
+}
+
+.neon-box-pink {
+    border: 2px solid var(--neon-pink);
+    box-shadow: 0 0 10px rgba(255, 0, 255, 0.3), inset 0 0 10px rgba(255, 0, 255, 0.1);
+}
+
+.neon-box-pink:hover {
+    box-shadow: 0 0 20px rgba(255, 0, 255, 0.6), inset 0 0 15px rgba(255, 0, 255, 0.2);
+}
+
+/* Timers */
+.timer-display {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 160px; /* Ainda maior para usar a super tela! */
+    font-weight: 700;
+    margin: 10px 0;
+    letter-spacing: -3px; /* Aproxima os dígitos para garantir escala máxima da fonte */
+    line-height: 1;
+}
+
+.timer-controls {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.timer-controls button {
+    background-color: transparent;
+    color: #fff;
+    border: 2px solid #fff;
+    padding: 15px 30px;
+    font-family: 'Inter', sans-serif;
+    font-size: 1.2em;
+    font-weight: 700;
+    cursor: pointer;
+    text-transform: uppercase;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.neon-box-blue .timer-controls button {
+    border-color: var(--neon-blue);
+    color: var(--neon-blue);
+}
+
+.neon-box-blue .timer-controls button:hover {
+    background-color: var(--neon-blue);
+    color: #000;
+    box-shadow: 0 0 15px var(--neon-blue);
+}
+
+.neon-box-pink .timer-controls button {
+    border-color: var(--neon-pink);
+    color: var(--neon-pink);
+}
+
+.neon-box-pink .timer-controls button:hover {
+    background-color: var(--neon-pink);
+    color: #000;
+    box-shadow: 0 0 15px var(--neon-pink);
+}
