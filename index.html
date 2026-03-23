@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Network Marshmallow Challenge - Senac</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reset.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.css">
+    <style>
+        :root {
+            --bg: #050505;
+            --neon-blue: #00f2ff;
+            --neon-pink: #ff00ff;
+            --neon-green: #39ff14;
+            --text-main: #ffffff;
+        }
+
+        .reveal {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .reveal h1 {
+            font-size: 2.5em;
+            text-transform: uppercase;
+            text-shadow: 0 0 20px var(--neon-blue);
+            color: var(--neon-blue);
+        }
+
+        .reveal h2 {
+            font-size: 2em;
+            text-shadow: 0 0 15px var(--neon-pink);
+            color: var(--neon-pink);
+        }
+
+        .content-box {
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 8px solid var(--neon-blue);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: left;
+            margin: 20px 0;
+        }
+
+        .highlight {
+            color: var(--neon-green);
+            font-weight: bold;
+            text-shadow: 0 0 5px var(--neon-green);
+        }
+
+        /* Cronômetros */
+        .timer-wrapper {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .timer-box {
+            background: #111;
+            border: 3px solid #333;
+            padding: 20px;
+            border-radius: 20px;
+            width: 350px;
+        }
+
+        .timer-box.active {
+            border-color: var(--neon-green);
+            box-shadow: 0 0 30px var(--neon-green);
+            transform: scale(1.05);
+            transition: 0.5s;
+        }
+
+        .time-display {
+            font-family: 'Courier New', monospace;
+            font-size: 3.5em;
+            color: var(--text-main);
+            margin: 10px 0;
+        }
+
+        .btn-group button {
+            background: transparent;
+            border: 1px solid white;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.6em;
+            margin: 2px;
+        }
+
+        .btn-group button:hover {
+            background: var(--neon-blue);
+            color: #000;
+        }
+
+        ul.list-neon {
+            list-style: none;
+            padding-left: 0;
+            font-size: 0.9em;
+        }
+
+        ul.list-neon li::before {
+            content: "🌐 ";
+            color: var(--neon-green);
+            margin-right: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="reveal">
+        <div class="slides">
+
+            <section>
+                <h1>Network Challenge</h1>
+                <h3 style="color: var(--neon-pink)">Infraestrutura & Disponibilidade</h3>
+                <p style="font-size: 0.8em; opacity: 0.8; margin-top: 50px;">Senac - Eixo de Informação e Comunicação
+                </p>
+                <div
+                    style="border: 1px solid var(--neon-blue); display: inline-block; padding: 10px; margin-top: 20px;">
+                    <span class="highlight">OBJETIVO:</span> Manter o serviço (Marshmallow) online no ponto mais alto.
+                </div>
+            </section>
+
+            <section>
+                <h2>Camada Física (Materiais)</h2>
+                <div class="content-box">
+                    <ul class="list-neon">
+                        <li><span class="highlight">20 Espaguetes:</span> Meio de Transmissão (Cabos)</li>
+                        <li><span class="highlight">1 Metro de Fita:</span> Conectores e Fixação</li>
+                        <li><span class="highlight">1 Metro de Barbante:</span> Gerenciamento e Tração</li>
+                        <li><span class="highlight">1 Marshmallow:</span> O Servidor Crítico</li>
+                    </ul>
+                </div>
+                <p style="font-size: 0.6em; color: var(--neon-pink);">Atenção: Se o servidor cair, temos Downtime
+                    crítico!</p>
+            </section>
+
+            <section>
+                <h2>SLA e Requisitos</h2>
+                <div class="content-box" style="border-left-color: var(--neon-pink);">
+                    <p><strong>Topologia Autossustentável:</strong> A rede não pode ser fixada em suportes externos
+                        (teto/paredes).</p>
+                    <p><strong>Disponibilidade:</strong> O marshmallow deve estar no topo ao fim do tempo.</p>
+                    <p><strong>Integridade:</strong> Não é permitido fracionar o marshmallow (o dado deve estar
+                        íntegro).</p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Analogia de Redes</h2>
+                <div class="timer-wrapper" style="font-size: 0.7em;">
+                    <div class="content-box" style="border-left-color: var(--neon-green); width: 45%;">
+                        <h4 class="highlight">Escalabilidade</h4>
+                        <p>Sua infraestrutura suporta o crescimento da altura sem colapsar a base?</p>
+                    </div>
+                    <div class="content-box" style="border-left-color: var(--neon-blue); width: 45%;">
+                        <h4 class="highlight">Redundância</h4>
+                        <p>Se um "cabo" (espaguete) falhar, a estrutura inteira cai?</p>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Execução do Projeto</h2>
+                <div class="timer-wrapper">
+                    <div id="card-plan" class="timer-box">
+                        <p style="font-size: 0.7em; color: var(--neon-blue)">PROJETO LÓGICO</p>
+                        <div id="plan-time" class="time-display">05:00</div>
+                        <div class="btn-group">
+                            <button onclick="toggleTimer('plan')">START/PAUSE</button>
+                            <button onclick="resetTimer('plan', 300)">RESET</button>
+                        </div>
+                    </div>
+
+                    <div id="card-exec" class="timer-box">
+                        <p style="font-size: 0.7em; color: var(--neon-pink)">IMPLANTAÇÃO FÍSICA</p>
+                        <div id="exec-time" class="time-display">18:00</div>
+                        <div class="btn-group">
+                            <button onclick="toggleTimer('exec')">START/PAUSE</button>
+                            <button onclick="resetTimer('exec', 1080)">RESET</button>
+                        </div>
+                    </div>
+                </div>
+                <p style="margin-top: 40px; font-weight: bold; color: var(--neon-green); text-transform: uppercase;">
+                    Aguardando sinal do instrutor...</p>
+            </section>
+
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.js"></script>
+    <script>
+        Reveal.initialize({ hash: true, controls: true, progress: true, center: true });
+
+        let state = {
+            plan: { running: false, time: 300, id: 'plan-time', card: 'card-plan', interval: null },
+            exec: { running: false, time: 1080, id: 'exec-time', card: 'card-exec', interval: null }
+        };
+
+        function toggleTimer(key) {
+            let t = state[key];
+            if (t.running) {
+                clearInterval(t.interval);
+                t.running = false;
+                document.getElementById(t.card).classList.remove('active');
+            } else {
+                t.running = true;
+                document.getElementById(t.card).classList.add('active');
+                t.interval = setInterval(() => {
+                    if (t.time <= 0) {
+                        clearInterval(t.interval);
+                        t.running = false;
+                        alert("Fim da etapa: " + (key === 'plan' ? 'Projeto Lógico' : 'Implantação'));
+                        return;
+                    }
+                    t.time--;
+                    updateDisplay(key);
+                }, 1000);
+            }
+        }
+
+        function updateDisplay(key) {
+            let m = Math.floor(state[key].time / 60);
+            let s = state[key].time % 60;
+            document.getElementById(state[key].id).innerText =
+                `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+        }
+
+        function resetTimer(key, secs) {
+            let t = state[key];
+            clearInterval(t.interval);
+            t.running = false;
+            t.time = secs;
+            updateDisplay(key);
+            document.getElementById(t.card).classList.remove('active');
+        }
+    </script>
+</body>
+
+</html>
